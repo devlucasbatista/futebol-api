@@ -1,5 +1,6 @@
 package lcs.dev.futebol_api.infra;
 
+import lcs.dev.futebol_api.exceptions.MatchNotFoundException;
 import lcs.dev.futebol_api.exceptions.PlayerNotFoundException;
 import lcs.dev.futebol_api.exceptions.TeamNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -30,6 +31,12 @@ public class RestExceptionHandler {
                 .body(e.getMessage());
     }
 
+    // Exception regarding the match
+    @ExceptionHandler(MatchNotFoundException.class)
+    public ResponseEntity<String> handleMatchNotFoundException(MatchNotFoundException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(e.getMessage());
+    }
 
     // Generic exception for DTO validation errors (any entity)
     @ExceptionHandler(MethodArgumentNotValidException.class)
