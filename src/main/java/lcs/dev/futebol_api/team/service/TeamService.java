@@ -39,7 +39,7 @@ public class TeamService {
 
     // List team by City
     public List<TeamDTO> listTeamsByCity(String city) {
-        List<TeamModel> teamsByCity= teamRepository.findByCityIgnoreCase(city);
+        List<TeamModel> teamsByCity = teamRepository.findByCityIgnoreCase(city);
         return teamsByCity.stream()
                 .map(teamMapper::toDTO)
                 .toList();
