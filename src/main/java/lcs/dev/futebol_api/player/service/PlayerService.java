@@ -38,7 +38,7 @@ public class PlayerService {
     }
     // List player
     public List<PlayerDTO> listPlayers() {
-        List<PlayerModel> players = playerRepository.findAll();
+        List<PlayerModel> players = playerRepository.findAllWithTeam();
         return players.stream()
                 .map(playerMapper::toDTO)
                 .toList();
