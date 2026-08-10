@@ -8,6 +8,7 @@ import lcs.dev.futebol_api.match.model.MatchModel;
 import lcs.dev.futebol_api.match.repository.MatchRepository;
 import lcs.dev.futebol_api.team.model.TeamModel;
 import lcs.dev.futebol_api.team.repository.TeamRepository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -86,5 +87,30 @@ public class MatchService {
             throw new MatchNotFoundException(id);
         }
         matchRepository.deleteById(id);
+    }
+
+    // Register match result and update both teams' matchesPlayed counter
+    @Transactional
+    public MatchDTO registerMatchResult(Long matchId, Integer homeScore, Integer awayScore) {
+        MatchModel match = matchRepository.findById(matchId)
+                .orElseThrow(() -> new MatchNotFoundException(matchId));
+
+        match.setHomeScore(homeScore);
+        match.setAwayScore(awayScore);
+        matchRepository.save(match);
+
+        TeamModel homeTeam = match.getHomeTeam();
+        homeTeam.setMatchesPlayed(
+                homeTeam.getMatchesPlayed() != null ? homeTeam.getMatchesPlayed() + 1 : 1
+        );
+        teamRepository.save(homeTeam);
+
+        TeamModel awayTeam = match.getAwayTeam();
+        awayTeam.setMatchesPlayed(
+                awayTeam.getMatchesPlayed() != null ? awayTeam.getMatchesPlayed() + 1 : 1
+        );
+        teamRepository.save(awayTeam);
+
+        return matchMapper.toDTO(match);
     }
 }

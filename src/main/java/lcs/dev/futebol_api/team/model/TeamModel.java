@@ -23,4 +23,6 @@ public class TeamModel {
     private Integer foundationYear;
 
     private String stadium;
+
+    private Integer matchesPlayed;
 }

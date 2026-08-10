@@ -95,4 +95,19 @@ public class MatchController {
         matchService.deleteMatchById(id);
         return ResponseEntity.ok("Match successfully deleted.");
     }
+
+    // Register match result (updates score and increments matchesPlayed for both teams)
+    @Operation(summary = "Register match result", description = "Route to register the final score of a match and update both teams' matches played counter")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Match result registered successfully"),
+            @ApiResponse(responseCode = "404", description = "Match not found")
+    })
+    @PutMapping("/{id}/result")
+    public ResponseEntity<MatchDTO> registerMatchResult(
+            @PathVariable Long id,
+            @RequestParam Integer homeScore,
+            @RequestParam Integer awayScore) {
+        MatchDTO result = matchService.registerMatchResult(id, homeScore, awayScore);
+        return ResponseEntity.ok(result);
+    }
 }

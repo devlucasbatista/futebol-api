@@ -26,4 +26,6 @@ public class TeamDTO {
     private Integer foundationYear;
 
     private String stadium;
+
+    private Integer matchesPlayed;
 }

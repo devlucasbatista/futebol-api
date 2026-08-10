@@ -16,7 +16,8 @@ public class TeamMapper {
                 model.getNameTeam(),
                 model.getCity(),
                 model.getFoundationYear(),
-                model.getStadium()
+                model.getStadium(),
+                model.getMatchesPlayed()
         );
     }
 
@@ -26,7 +27,8 @@ public class TeamMapper {
                 dto.getNameTeam(),
                 dto.getCity(),
                 dto.getFoundationYear(),
-                dto.getStadium()
+                dto.getStadium(),
+                dto.getMatchesPlayed()
         );
     }
 }
