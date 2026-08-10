@@ -40,7 +40,7 @@ public class MatchService {
 
     // List matches
     public List<MatchDTO> listMatches() {
-        List<MatchModel> matches = matchRepository.findAll();
+        List<MatchModel> matches = matchRepository.findAllWithTeams();
         return matches.stream()
                 .map(matchMapper::toDTO)
                 .toList();

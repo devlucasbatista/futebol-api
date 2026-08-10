@@ -19,4 +19,12 @@ public interface MatchRepository extends JpaRepository<MatchModel, Long> {
         WHERE m.homeTeam.id = :teamId OR m.awayTeam.id = :teamId
 """)
     List<MatchModel> findByTeamId(@Param("teamId") Long teamId);
+
+    @Query("""
+        SELECT m
+        FROM MatchModel m
+        JOIN FETCH m.homeTeam
+        JOIN FETCH m.awayTeam
+""")
+    List<MatchModel> findAllWithTeams();
 }
