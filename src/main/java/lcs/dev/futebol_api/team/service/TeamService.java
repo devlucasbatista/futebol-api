@@ -6,6 +6,8 @@ import lcs.dev.futebol_api.team.dto.TeamSummary;
 import lcs.dev.futebol_api.team.mapper.TeamMapper;
 import lcs.dev.futebol_api.team.model.TeamModel;
 import lcs.dev.futebol_api.team.repository.TeamRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -49,6 +51,12 @@ public class TeamService {
         return teamsByCity.stream()
                 .map(teamMapper::toDTO)
                 .toList();
+    }
+
+    // List teams paginated
+    public Page<TeamDTO> listTeamsPaginated(Pageable pageable) {
+        Page<TeamModel> page = teamRepository.findAll(pageable);
+        return page.map(teamMapper::toDTO);
     }
 
     // List team by ID

@@ -8,6 +8,8 @@ import jakarta.validation.Valid;
 import lcs.dev.futebol_api.team.dto.TeamDTO;
 import lcs.dev.futebol_api.team.dto.TeamSummary;
 import lcs.dev.futebol_api.team.service.TeamService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -48,6 +50,17 @@ public class TeamController {
     public ResponseEntity<List<TeamDTO>> listTeams() {
         List<TeamDTO> list = teamService.listTeams();
         return ResponseEntity.ok(list);
+    }
+
+    // List teams paginated
+    @Operation(summary = "List teams paginated", description = "Route to list teams with pagination support")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Paginated team list retrieved successfully")
+    })
+    @GetMapping("/paginated")
+    public ResponseEntity<Page<TeamDTO>> listTeamsPaginated(Pageable pageable) {
+        Page<TeamDTO> page = teamService.listTeamsPaginated(pageable);
+        return ResponseEntity.ok(page);
     }
 
     // List teams summary (lightweight projection)
