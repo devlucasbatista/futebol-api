@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lcs.dev.futebol_api.team.dto.TeamDTO;
+import lcs.dev.futebol_api.team.dto.TeamSummary;
 import lcs.dev.futebol_api.team.service.TeamService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -47,6 +48,17 @@ public class TeamController {
     public ResponseEntity<List<TeamDTO>> listTeams() {
         List<TeamDTO> list = teamService.listTeams();
         return ResponseEntity.ok(list);
+    }
+
+    // List teams summary (lightweight projection)
+    @Operation(summary = "List teams summary", description = "Route to list all teams with only id and name (lightweight version, e.g. for dropdowns)")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Team summary list retrieved successfully")
+    })
+    @GetMapping("/summary")
+    public ResponseEntity<List<TeamSummary>> listTeamsSummary() {
+        List<TeamSummary> summary = teamService.listTeamsSummary();
+        return ResponseEntity.ok(summary);
     }
 
     // List team by city

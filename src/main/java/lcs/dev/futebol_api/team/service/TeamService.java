@@ -2,6 +2,7 @@ package lcs.dev.futebol_api.team.service;
 
 import lcs.dev.futebol_api.exceptions.TeamNotFoundException;
 import lcs.dev.futebol_api.team.dto.TeamDTO;
+import lcs.dev.futebol_api.team.dto.TeamSummary;
 import lcs.dev.futebol_api.team.mapper.TeamMapper;
 import lcs.dev.futebol_api.team.model.TeamModel;
 import lcs.dev.futebol_api.team.repository.TeamRepository;
@@ -35,6 +36,11 @@ public class TeamService {
         return teamsList.stream()
                 .map(teamMapper::toDTO)
                 .toList();
+    }
+
+    // List teams summary (projection with only id and nameTeam)
+    public List<TeamSummary> listTeamsSummary() {
+        return teamRepository.findAllProjectedBy();
     }
 
     // List team by City
